@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ANTLab 模型 API 接入平台，统一管理模型选择、个人密钥与调用用量">
+  <title>ANTLab · 连接模型，开始构建</title>
+  <link rel="icon" type="image/png" href="assets/antlab-logo-icon.png">
+  <script>try{if(localStorage.getItem('antlab-product-theme')==='light')document.documentElement.classList.remove('dark')}catch{}</script>
+  <link rel="stylesheet" href="portal.css?v=3.3">
+  <link rel="stylesheet" href="motion.css?v=3.3">
+  <script defer src="home.js?v=3.3"></script>
+  <script defer src="motion.js?v=3.3"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-group">
+        <a class="brand" href="./index.html" aria-label="ANTLab 主页"><img src="assets/antlab-logo-nobg.png" width="26" height="26" alt=""><span>ANTLab</span></a>
+        <span class="version-chip" aria-label="平台版本与状态"><span class="status-dot" aria-hidden="true"></span>v2.4</span>
+      </div>
+      <nav class="main-nav" id="nav" aria-label="主导航">
+        <a href="./index.html" aria-current="page">主页</a>
+        <a href="https://api.antl.net/dashboard">控制台</a>
+        <a href="https://api.antl.net/pricing">模型广场</a>
+        <a href="#guide">接入指南</a>
+        <a href="about/index.html">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button id="motion-toggle" class="icon-button" aria-label="暂停动效" title="暂停动效" type="button" data-paused="false" hidden>
+          <span data-motion-icon aria-hidden="true">
+            <svg class="icon-pause" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="14"></line><line x1="12" y1="4" x2="12" y2="14"></line></svg>
+            <svg class="icon-play" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="6,4 14,9 6,14"></polygon></svg>
+          </span>
+        </button>
+        <button id="theme" class="icon-button" aria-label="切换浅色主题" type="button" data-theme="dark">
+          <svg class="icon-sun" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"></circle><line x1="9" y1="1.8" x2="9" y2="3.4"></line><line x1="9" y1="14.6" x2="9" y2="16.2"></line><line x1="1.8" y1="9" x2="3.4" y2="9"></line><line x1="14.6" y1="9" x2="16.2" y2="9"></line><line x1="3.9" y1="3.9" x2="5.1" y2="5.1"></line><line x1="12.9" y1="12.9" x2="14.1" y2="14.1"></line><line x1="14.1" y1="3.9" x2="12.9" y2="5.1"></line><line x1="5.1" y1="12.9" x2="3.9" y2="14.1"></line></svg>
+          <svg class="icon-moon" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 11.2A6.2 6.2 0 0 1 6.8 3.2a6.4 6.4 0 1 0 8 8Z"></path></svg>
+        </button>
+        <a class="button button-small" href="https://api.antl.net/dashboard">开始使用 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+        <button id="menu" class="icon-button" aria-label="打开导航" aria-controls="nav" aria-expanded="false" type="button">
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2.5" y1="4.8" x2="15.5" y2="4.8"></line><line x1="2.5" y1="9" x2="15.5" y2="9"></line><line x1="2.5" y1="13.2" x2="15.5" y2="13.2"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="meta-bar">
+          <p class="eyebrow">模型 API 接入平台</p>
+          <span class="meta-tag">HTTPS / JSON</span>
+          <span class="meta-tag meta-tag--ok"><span class="status-dot" aria-hidden="true"></span>ONLINE</span>
+        </div>
+        <h1 id="hero-title">一个 API，<br>连接<span class="word-accent">多种模型</span></h1>
+        <p class="hero-description">为代码和应用接入模型<br>统一管理密钥、额度与调用记录</p>
+        <div class="hero-actions">
+          <a class="button" href="https://api.antl.net/dashboard">获取 API Key <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+          <a class="text-link" href="https://api.antl.net/pricing">探索模型广场 <svg class="tech-arrow tech-arrow--e" viewBox="0 0 16 14" width="14" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2,3 6.2,7 2,11" opacity="0.48"></polyline><polyline points="8,2.5 12.6,7 8,11.5"></polyline><line x1="1.8" y1="7" x2="12" y2="7"></line></svg></a>
+        </div>
+        <a class="hero-footnote" href="#guide"><span class="down-arrow" aria-hidden="true"><svg class="tech-arrow tech-arrow--s" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><polyline class="arrow-trail" points="3,2.5 7,6.2 11,2.5" opacity="0.5"></polyline><polyline points="3,7.2 7,11.2 11,7.2"></polyline></svg></span> 01–03 · 从这里开始你的第一次调用</a>
+      </div>
+
+      <aside class="hero-emblem" aria-label="ANTLab 核心网关徽章" data-tilt>
+        <span class="reticle reticle-tl" aria-hidden="true"></span>
+        <span class="reticle reticle-tr" aria-hidden="true"></span>
+        <span class="reticle reticle-bl" aria-hidden="true"></span>
+        <span class="reticle reticle-br" aria-hidden="true"></span>
+
+        <div class="emblem-head">
+          <span>CORE · HUB</span>
+          <span class="emblem-status"><span class="status-dot" aria-hidden="true"></span>GW-01</span>
+        </div>
+
+        <div class="emblem-stage" aria-hidden="true">
+          <svg class="emblem-dial" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="dial-sweep-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22e5ff" stop-opacity="0.48"></stop>
+                <stop offset="65%" stop-color="#22e5ff" stop-opacity="0.06"></stop>
+                <stop offset="100%" stop-color="#22e5ff" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <g class="dial-sweep">
+              <path d="M110 110 L110 14 A96 96 0 0 1 193 62 Z" fill="url(#dial-sweep-grad)"></path>
+            </g>
+            <circle class="dial-outer" cx="110" cy="110" r="96"></circle>
+            <circle class="dial-mid" cx="110" cy="110" r="82"></circle>
+            <circle class="dial-inner" cx="110" cy="110" r="68"></circle>
+            <line class="dial-axis" x1="110" y1="22" x2="110" y2="54"></line>
+            <line class="dial-axis" x1="110" y1="166" x2="110" y2="198"></line>
+            <line class="dial-axis" x1="22" y1="110" x2="54" y2="110"></line>
+            <line class="dial-axis" x1="166" y1="110" x2="198" y2="110"></line>
+            <circle class="dial-port" cx="110" cy="42" r="3.5"></circle>
+            <circle class="dial-port" cx="110" cy="178" r="3.5"></circle>
+            <circle class="dial-port" cx="42" cy="110" r="3.5"></circle>
+            <circle class="dial-port" cx="178" cy="110" r="3.5"></circle>
+          </svg>
+          <span class="emblem-node node-n">CHAT</span>
+          <span class="emblem-node node-e">CODE</span>
+          <span class="emblem-node node-s">LOG</span>
+          <span class="emblem-node node-w">KEY</span>
+          <div class="emblem-core">
+            <img src="assets/antlab-logo-nobg.png" width="54" height="54" alt="">
+          </div>
+        </div>
+
+        <div class="emblem-foot">
+          <span>UNIFIED GATEWAY</span>
+          <code>OPENAI / V1</code>
+        </div>
+      </aside>
+
+      <div class="workbench" id="workbench" aria-label="接口配置与调用示例">
+        <div class="routing-line" aria-label="你的应用通过 ANTLab 连接模型服务">
+          <span class="route-node app-node">
+            <span class="node-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5,5 6.8,8 3.5,11"></polyline><line x1="8.2" y1="11" x2="12.5" y2="11"></line></svg>
+            </span>
+            你的应用
+          </span>
+          <div class="route-pipe" aria-hidden="true">
+            <span class="route-label">HTTPS / JSON</span>
+            <div class="pipe-rail">
+              <span class="pipe-port-dot"></span>
+              <span class="pipe-bar"></span>
+              <svg class="pipe-head-svg" viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><polyline class="pipe-chev-ghost" points="2,2.5 7,7 2,11.5" fill="none" stroke-width="1.7" stroke-linecap="square"></polyline><polygon class="pipe-head" points="16.5,7 7.5,1.5 10.2,7 7.5,12.5"></polygon></svg>
+            </div>
+          </div>
+          <span class="route-node gateway-node"><span class="gateway-logo-wrap"><img src="assets/antlab-logo-nobg.png" width="18" height="18" alt=""></span> ANTLab</span>
+          <div class="route-pipe" aria-hidden="true">
+            <span class="route-label">OPENAI / V1</span>
+            <div class="pipe-rail">
+              <span class="pipe-port-dot"></span>
+              <span class="pipe-bar"></span>
+              <svg class="pipe-head-svg" viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><polyline class="pipe-chev-ghost" points="2,2.5 7,7 2,11.5" fill="none" stroke-width="1.7" stroke-linecap="square"></polyline><polygon class="pipe-head" points="16.5,7 7.5,1.5 10.2,7 7.5,12.5"></polygon></svg>
+            </div>
+          </div>
+          <span class="route-node model-node">
+            <span class="node-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="4.5" r="1.7"></circle><circle cx="4" cy="11.5" r="1.7"></circle><circle cx="12" cy="8" r="1.9"></circle><line x1="5.5" y1="5.2" x2="10.2" y2="7.2"></line><line x1="5.5" y1="10.8" x2="10.2" y2="8.8"></line></svg>
+            </span>
+            模型服务
+          </span>
+        </div>
+
+        <div class="workbench-surface" data-tilt>
+          <span class="reticle reticle-tl" aria-hidden="true"></span>
+          <span class="reticle reticle-tr" aria-hidden="true"></span>
+          <span class="reticle reticle-bl" aria-hidden="true"></span>
+          <span class="reticle reticle-br" aria-hidden="true"></span>
+          <div class="workbench-title">
+            <span class="workbench-title-left"><span class="status-dot" aria-hidden="true"></span><strong>接入工作台</strong></span>
+            <span class="workbench-meta"><span>GW-01</span><span class="proto-pill">TLS 1.3</span><span class="proto-pill">OpenAI 兼容</span></span>
+          </div>
+
+          <div class="api-address-wrap">
+            <div class="api-address-header">
+              <span class="field-label">BASE URL · ENDPOINT</span>
+              <span class="field-proto">POST /v1/chat/completions</span>
+            </div>
+            <div class="api-address">
+              <div class="api-address-value">
+                <span class="endpoint-prefix">HTTPS</span>
+                <code id="endpoint">https://api.antl.net/v1</code>
+              </div>
+              <button type="button" class="copy-button" data-copy-target="endpoint" aria-label="复制接口地址"><span data-copy-label>复制</span><svg class="copy-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5"></rect><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></button>
+            </div>
+          </div>
+
+          <div class="editor">
+            <div class="editor-toolbar">
+              <div class="code-tabs" role="tablist" aria-label="示例语言">
+                <button type="button" id="tab-python" role="tab" aria-selected="true" aria-controls="example-panel" data-language="python">Python</button>
+                <button type="button" id="tab-curl" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-language="curl">CURL</button>
+                <button type="button" id="tab-client" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-language="client">客户端</button>
+              </div>
+              <button type="button" class="code-copy" data-copy-target="example-code"><span data-copy-label>复制示例</span></button>
+            </div>
+            <pre id="example-panel" role="tabpanel" aria-labelledby="tab-python" tabindex="0"><code id="example-code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.antl.net/v1",
+    api_key="YOUR_API_KEY",
+)
+
+result = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "你好"}],
+)
+print(result.choices[0].message.content)</code></pre>
+          </div>
+          <div class="model-config">
+            <label for="model-id">模型名称 <span>Model ID</span></label>
+            <input id="model-id" type="text" placeholder="填入模型广场中的名称" maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="model-hint">
+            <p id="model-hint">填入后自动更新示例中的模型名称</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell product-links" aria-label="快捷入口">
+      <a href="https://api.antl.net/pricing">
+        <span class="shortcut-index" aria-hidden="true">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="9,2.2 15,5.6 15,12.4 9,15.8 3,12.4 3,5.6"></polygon><polyline points="3,5.6 9,9 15,5.6"></polyline><line x1="9" y1="9" x2="9" y2="15.8"></line></svg>
+          <small>01</small>
+        </span>
+        <div>
+          <strong>模型广场</strong>
+          <span>查看模型、上下文与价格</span>
+          <em class="card-meta">CATALOG · PRICING</em>
+        </div>
+        <span class="card-arrow-chip" aria-hidden="true"><svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></span>
+      </a>
+      <a href="https://api.antl.net/dashboard">
+        <span class="shortcut-index" aria-hidden="true">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="9" r="3.2"></circle><line x1="9.4" y1="9" x2="15.6" y2="9"></line><line x1="13" y1="9" x2="13" y2="11.6"></line><line x1="15" y1="9" x2="15" y2="11.2"></line></svg>
+          <small>02</small>
+        </span>
+        <div>
+          <strong>密钥与额度</strong>
+          <span>在控制台管理你的调用</span>
+          <em class="card-meta">AUTH · QUOTA</em>
+        </div>
+        <span class="card-arrow-chip" aria-hidden="true"><svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></span>
+      </a>
+      <a href="about/index.html#feedback">
+        <span class="shortcut-index" aria-hidden="true">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.2,9.4 5.6,9.4 7.4,4.4 10.6,13.6 12.4,9.4 15.8,9.4"></polyline></svg>
+          <small>03</small>
+        </span>
+        <div>
+          <strong>问题反馈</strong>
+          <span>整理问题，快速提供线索</span>
+          <em class="card-meta">TRACE · SUPPORT</em>
+        </div>
+        <span class="card-arrow-chip" aria-hidden="true"><svg class="tech-arrow tech-arrow--e" viewBox="0 0 16 14" width="14" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><polyline class="arrow-trail" points="2,3 6.2,7 2,11" opacity="0.48"></polyline><polyline points="8,2.5 12.6,7 8,11.5"></polyline><line x1="1.8" y1="7" x2="12" y2="7"></line></svg></span>
+      </a>
+    </section>
+
+    <section class="shell getting-started" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">快速开始 · WORKFLOW</p>
+          <h2 id="guide-title">从想法到调用<br>只需三步</h2>
+        </div>
+        <p>准备好模型名称和个人密钥<br>就可以接入你的代码或客户端</p>
+      </div>
+      <ol class="onboarding">
+        <li>
+          <div class="step-head"><span class="step-number">01</span><span class="step-tag">MODEL ID</span></div>
+          <h3>找到合适的模型</h3>
+          <p>登录模型广场，查看模型信息与计费单位，复制完整模型名称</p>
+          <a class="text-link" href="https://api.antl.net/pricing">选择模型 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+        </li>
+        <li>
+          <div class="step-head"><span class="step-number">02</span><span class="step-tag">BEARER KEY</span></div>
+          <h3>创建个人密钥</h3>
+          <p>进入控制台创建 API Key，并根据应用需要设置额度</p>
+          <a class="text-link" href="https://api.antl.net/dashboard">进入控制台 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+        </li>
+        <li>
+          <div class="step-head"><span class="step-number">03</span><span class="step-tag">HTTPS / JSON</span></div>
+          <h3>填入配置，发起调用</h3>
+          <p>替换示例中的密钥与模型名称，或在客户端中填写这三个配置项</p>
+          <a class="text-link" href="#workbench" data-example="client">查看客户端配置 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="model-discovery" aria-labelledby="discovery-title">
+      <div class="shell discovery-layout">
+        <div>
+          <p class="eyebrow">模型与价格 · SPEC</p>
+          <h2 id="discovery-title">下一次调用<br>从一个合适的模型开始</h2>
+          <p>在模型广场查看完整模型名称、能力和计费信息<br>选择与你的任务相符的模型，再接入应用</p>
+          <a class="button" href="https://api.antl.net/pricing">登录并浏览模型 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+        </div>
+        <div class="model-criteria" aria-label="选择模型时需要确认的信息">
+          <div>
+            <div class="criteria-head"><span>01 · 模型名称</span><code>IDENTIFIER</code></div>
+            <strong>准确选择调用对象</strong>
+            <p>将完整 Model ID 用于代码与客户端配置</p>
+          </div>
+          <div>
+            <div class="criteria-head"><span>02 · 能力与限制</span><code>CAPABILITY</code></div>
+            <strong>匹配你的任务</strong>
+            <p>查看模型支持的输入类型与上下文长度</p>
+          </div>
+          <div>
+            <div class="criteria-head"><span>03 · 计费信息</span><code>BILLING</code></div>
+            <strong>调用前了解费用</strong>
+            <p>按页面列出的单位和价格估算用量</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell home-faq">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">需要帮助？ · FAQ</p>
+          <h2>开始之前，你可能想知道</h2>
+        </div>
+        <a class="text-link" href="about/index.html#usage">使用与数据 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+      </div>
+      <div class="faq-list">
+        <details><summary>已有的客户端可以接入吗？</summary><p>在支持自定义 OpenAI 兼容接口的客户端中填写 Base URL、API Key 和模型名称，具体功能取决于所选模型与客户端</p><a href="#workbench" class="text-link" data-example="client">查看配置项 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a></details>
+        <details><summary>模型名称应该填什么？</summary><p>登录模型广场复制完整模型名称，填写到接入工作台的 Model ID 中，再复制更新后的调用示例</p></details>
+        <details><summary>去哪里查看用量和调用记录？</summary><p>登录控制台查看额度和调用记录，核对对应时间、模型和消耗</p><a href="https://api.antl.net/dashboard" class="text-link">前往控制台 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="./index.html"><img src="assets/antlab-logo-nobg.png" width="26" height="26" alt=""><span>ANTLab</span></a>
+          <p>连接模型，开始构建</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://api.antl.net/pricing">模型广场</a>
+          <a href="#guide">接入指南</a>
+          <a href="about/index.html">关于 ANTLab</a>
+          <a href="about/index.html#feedback">问题反馈</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>ANTLab · v2.4 · HTTPS / JSON · OpenAI Compatible</span>
+        <a class="back-top-link" href="#main">回到顶部 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a>
+      </div>
+    </div>
+  </footer>
+  <div id="copy-status" class="sr-only" role="status"></div>
+</body>
+</html>
