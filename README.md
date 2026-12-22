@@ -2,15 +2,38 @@
 
 ANTLab 模型 API 门户静态前端，包含主页与关于页。
 
+## 在线预览
+
+直接点击下方链接，即可在浏览器中打开并体验完整前端界面与交互效果：
+
+| 页面 | 在线体验地址 |
+| --- | --- |
+| 主页 | [打开 ANTLab 主页](https://labacr.github.io/antlab-portal/) |
+| 关于页 | [打开 ANTLab 关于页](https://labacr.github.io/antlab-portal/about/) |
+
+## 在线效果预览
+
+### 主页
+
+点击图片可直接跳转体验在线主页（支持深浅主题切换、代码示例切换、模型名称联动与一键复制）：
+
+[![点击在线体验 ANTLab 主页](docs/preview-home.png)](https://labacr.github.io/antlab-portal/)
+
+### 关于页
+
+点击图片可直接跳转体验在线关于页（包含请求链路拓扑图、服务范围、使用与数据说明、问题反馈模板）：
+
+[![点击在线体验 ANTLab 关于页](docs/preview-about.png)](https://labacr.github.io/antlab-portal/about/)
+
 ## 项目简介
 
 ### 基本定位
 
-这是一个纯静态前端项目，不需要构建步骤，也不依赖任何第三方前端框架。直接托管即可运行。
+这是一个纯静态前端项目，不需要构建步骤，也不依赖任何第三方前端框架，直接通过静态托管或 GitHub Pages 即可访问。
 
 ### 后端说明
 
-目录中只包含前端页面和静态资源，不含后端源码。账号登录、API 密钥管理、额度和模型列表均由现站 New API 服务提供：
+仓库中只包含前端页面和静态资源，不含后端源码。账号登录、API 密钥管理、额度和模型列表均由现站 New API 服务提供：
 
 - 控制台：`https://api.antl.net/dashboard`
 - 模型广场：`https://api.antl.net/pricing`
@@ -21,7 +44,7 @@ ANTLab 模型 API 门户静态前端，包含主页与关于页。
 ### 视觉与主题
 
 - 保留 ANTLab 蚂蚁与神经网络主题元素，采用深空科幻默认配色。
-- 支持深色科幻模式与浅色实验室模式无闪烁切换，选择状态保存在浏览器本地。
+- 支持深色科幻模式与浅色实验室模式无闪烁切换，并自动记住主题偏好。
 - 全站采用切角按钮、HUD 战术括号边框、矢量科幻箭头、菱形端口与双层切面连接线，深浅主题对比清晰。
 
 ### 交互与动效
@@ -52,29 +75,17 @@ antlab-portal/
 │   ├── inter-regular.ttf       Inter 常规字重字体
 │   ├── inter-bold.ttf          Inter 粗体字重字体
 │   └── inter-LICENSE.txt       Inter 字体开源许可协议
+├── docs/
+│   ├── preview-home.png        主页在线效果预览图
+│   └── preview-about.png       关于页在线效果预览图
 └── README.md                   项目说明文档
 ```
-
-## 本地预览
-
-直接双击 HTML 文件也能打开，但建议使用本地静态服务避免路径或剪贴板限制。进入 `antlab-portal` 目录后执行：
-
-```powershell
-python -m http.server 8091 --bind 127.0.0.1
-```
-
-访问地址：
-
-- 主页：`http://127.0.0.1:8091/`
-- 关于页：`http://127.0.0.1:8091/about/index.html`
-
-如果 8091 端口被占用，可以把命令中的端口换成其他空闲端口。
 
 ## 部署与维护说明
 
 ### 静态部署
 
-把目录中除 `README.md` 外的全部文件和子目录上传到任意静态托管服务（例如 Nginx、Cloudflare Pages 等），保持相对路径不变即可。
+把目录中除 `README.md` 和 `docs/` 外的全部文件和子目录上传到任意静态托管服务（例如 Nginx、Cloudflare Pages 或 GitHub Pages），保持相对路径不变即可。
 
 ### 常见维护项
 
