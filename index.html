@@ -7,10 +7,10 @@
   <title>ANTLab · 连接模型，开始构建</title>
   <link rel="icon" type="image/png" href="assets/antlab-logo-icon.png">
   <script>try{if(localStorage.getItem('antlab-product-theme')==='light')document.documentElement.classList.remove('dark')}catch{}</script>
-  <link rel="stylesheet" href="portal.css?v=4.0">
-  <link rel="stylesheet" href="motion.css?v=4.0">
-  <script defer src="home.js?v=4.0"></script>
-  <script defer src="motion.js?v=4.0"></script>
+  <link rel="stylesheet" href="portal.css?v=4.1">
+  <link rel="stylesheet" href="motion.css?v=4.1">
+  <script defer src="home.js?v=4.1"></script>
+  <script defer src="motion.js?v=4.1"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -299,8 +299,8 @@
         <div>
           <p class="eyebrow">模型与价格 · CNY</p>
           <h2 id="discovery-title">对齐官方原价<br>按人民币透明计费</h2>
-          <p>平台定价对齐模型官方、不额外加价，Token 按人民币（CNY）计价<br>实际可用模型、输入输出单价与上下文限制以模型广场实时公示为准</p>
-          <a class="button" href="https://api.antl.net/pricing">查看模型广场实时单价 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+          <p>平台定价对齐模型官方、不额外加价，Token 按人民币（CNY）计价<br>具体模型实时单价与上下文限制已关联后台，点击下方链接直接查看</p>
+          <a class="button" href="https://api.antl.net/pricing">查看后台实时单价 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
         </div>
         <div class="model-criteria" aria-label="计费与选型说明">
           <div>
@@ -311,63 +311,13 @@
           <div>
             <div class="criteria-head"><span>02 · 人民币计价</span><code>RMB BILLING</code></div>
             <strong>单位统一为 元 / 百万 Tokens</strong>
-            <p>以人民币（¥ / 1M Tokens）展示输入与输出单价，避免多币种换算误差</p>
+            <p>以人民币（¥ / 1M Tokens）计价结算，避免多币种换算误差。<a href="https://api.antl.net/pricing">直达模型广场查看单价 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a></p>
           </div>
           <div>
             <div class="criteria-head"><span>03 · 模型能力与限制</span><code>CAPABILITY</code></div>
             <strong>先看任务需求再选型</strong>
             <p>按输入模态、上下文长度与代码推理能力选择合适的在线模型</p>
           </div>
-        </div>
-      </div>
-
-      <div class="shell">
-        <div class="pricing-panel" aria-labelledby="pricing-table-title">
-          <div class="pricing-head">
-            <h3 id="pricing-table-title">Token 人民币单价对照说明</h3>
-            <div class="pricing-tags">
-              <span class="meta-tag meta-tag--ok"><span class="status-dot" aria-hidden="true"></span>对齐官方 · 0 加价</span>
-              <span class="meta-tag">单位：¥ / 1M Tokens</span>
-              <span class="meta-tag">结算币种：CNY</span>
-            </div>
-          </div>
-          <div class="pricing-table-wrap">
-            <table class="pricing-table">
-              <thead>
-                <tr>
-                  <th scope="col">模型分类</th>
-                  <th scope="col">适用场景</th>
-                  <th scope="col">输入单价（¥ / 1M）</th>
-                  <th scope="col">输出单价（¥ / 1M）</th>
-                  <th scope="col">定价基准</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>旗舰通用对话模型</strong></td>
-                  <td>复杂问答、方案撰写与多轮推理</td>
-                  <td><span class="price-pending">待同步官方单价</span></td>
-                  <td><span class="price-pending">待同步官方单价</span></td>
-                  <td>对齐官方原价</td>
-                </tr>
-                <tr>
-                  <td><strong>代码与 Agent 专用模型</strong></td>
-                  <td>OpenCode、Codex、仓库重构与工具调用</td>
-                  <td><span class="price-pending">待同步官方单价</span></td>
-                  <td><span class="price-pending">待同步官方单价</span></td>
-                  <td>对齐官方原价</td>
-                </tr>
-                <tr>
-                  <td><strong>轻量高性价比模型</strong></td>
-                  <td>日常摘要、翻译、批处理与快速验证</td>
-                  <td><span class="price-pending">待同步官方单价</span></td>
-                  <td><span class="price-pending">待同步官方单价</span></td>
-                  <td>对齐官方原价</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="pricing-note">说明：以上为人民币计价对照表结构，具体模型实时单价请以 <a href="https://api.antl.net/pricing">模型广场</a> 公示为准；拿到最新官方人民币价目表后可直接替换“待同步官方单价”单元格。原本地推理模型已下线停用。</p>
         </div>
       </div>
     </section>
