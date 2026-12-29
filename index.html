@@ -7,10 +7,10 @@
   <title>ANTLab · 连接模型，开始构建</title>
   <link rel="icon" type="image/png" href="assets/antlab-logo-icon.png">
   <script>try{if(localStorage.getItem('antlab-product-theme')==='light')document.documentElement.classList.remove('dark')}catch{}</script>
-  <link rel="stylesheet" href="portal.css?v=3.3">
-  <link rel="stylesheet" href="motion.css?v=3.3">
-  <script defer src="home.js?v=3.3"></script>
-  <script defer src="motion.js?v=3.3"></script>
+  <link rel="stylesheet" href="portal.css?v=4.0">
+  <link rel="stylesheet" href="motion.css?v=4.0">
+  <script defer src="home.js?v=4.0"></script>
+  <script defer src="motion.js?v=4.0"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -172,25 +172,36 @@
 
           <div class="editor">
             <div class="editor-toolbar">
-              <div class="code-tabs" role="tablist" aria-label="示例语言">
-                <button type="button" id="tab-python" role="tab" aria-selected="true" aria-controls="example-panel" data-language="python">Python</button>
+              <div class="code-tabs" role="tablist" aria-label="配置格式">
+                <button type="button" id="tab-opencode" role="tab" aria-selected="true" aria-controls="example-panel" data-language="opencode">OpenCode</button>
+                <button type="button" id="tab-codex" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-language="codex">Codex</button>
                 <button type="button" id="tab-curl" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-language="curl">CURL</button>
                 <button type="button" id="tab-client" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-language="client">客户端</button>
               </div>
-              <button type="button" class="code-copy" data-copy-target="example-code"><span data-copy-label>复制示例</span></button>
+              <div class="editor-actions">
+                <span id="example-path" class="editor-path">~/.config/opencode/opencode.json</span>
+                <button type="button" class="code-copy" data-copy-target="example-code"><span data-copy-label>复制配置</span></button>
+              </div>
             </div>
-            <pre id="example-panel" role="tabpanel" aria-labelledby="tab-python" tabindex="0"><code id="example-code">from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://api.antl.net/v1",
-    api_key="YOUR_API_KEY",
-)
-
-result = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "你好"}],
-)
-print(result.choices[0].message.content)</code></pre>
+            <pre id="example-panel" role="tabpanel" aria-labelledby="tab-opencode" tabindex="0"><code id="example-code">{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "antlab/YOUR_MODEL_ID",
+  "provider": {
+    "antlab": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "ANTLab",
+      "options": {
+        "baseURL": "https://api.antl.net/v1",
+        "apiKey": "{env:ANTLAB_API_KEY}"
+      },
+      "models": {
+        "YOUR_MODEL_ID": {
+          "name": "YOUR_MODEL_ID"
+        }
+      }
+    }
+  }
+}</code></pre>
           </div>
           <div class="model-config">
             <label for="model-id">模型名称 <span>Model ID</span></label>
@@ -240,6 +251,19 @@ print(result.choices[0].message.content)</code></pre>
       </a>
     </section>
 
+    <section class="shell service-notice" aria-label="线路与模型公告">
+      <div class="service-notice-inner">
+        <div class="notice-item">
+          <span class="notice-badge">线路升级</span>
+          <p><strong>已整体迁移至阿里云稳定链路</strong>，改善原跨境断连问题；统一接口地址仍为 <code>https://api.antl.net/v1</code>，无需修改域名。</p>
+        </div>
+        <div class="notice-item notice-item--warn">
+          <span class="notice-badge">模型调整</span>
+          <p><strong>原本地推理模型已下线停用</strong>，请前往模型广场选用在线云端模型，并在接入工作台同步更新 Model ID。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="shell getting-started" id="guide" aria-labelledby="guide-title">
       <div class="section-heading">
         <div>
@@ -262,54 +286,107 @@ print(result.choices[0].message.content)</code></pre>
           <a class="text-link" href="https://api.antl.net/dashboard">进入控制台 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
         </li>
         <li>
-          <div class="step-head"><span class="step-number">03</span><span class="step-tag">HTTPS / JSON</span></div>
-          <h3>填入配置，发起调用</h3>
-          <p>替换示例中的密钥与模型名称，或在客户端中填写这三个配置项</p>
-          <a class="text-link" href="#workbench" data-example="client">查看客户端配置 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a>
+          <div class="step-head"><span class="step-number">03</span><span class="step-tag">CONFIG · COPY</span></div>
+          <h3>复制配置，发起调用</h3>
+          <p>在工作台选择 OpenCode、Codex、CURL 或客户端，填入密钥与模型名称即可使用</p>
+          <a class="text-link" href="#workbench" data-example="opencode">查看 OpenCode 配置 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a>
         </li>
       </ol>
     </section>
 
-    <section class="model-discovery" aria-labelledby="discovery-title">
+    <section class="model-discovery" id="pricing" aria-labelledby="discovery-title">
       <div class="shell discovery-layout">
         <div>
-          <p class="eyebrow">模型与价格 · SPEC</p>
-          <h2 id="discovery-title">下一次调用<br>从一个合适的模型开始</h2>
-          <p>在模型广场查看完整模型名称、能力和计费信息<br>选择与你的任务相符的模型，再接入应用</p>
-          <a class="button" href="https://api.antl.net/pricing">登录并浏览模型 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
+          <p class="eyebrow">模型与价格 · CNY</p>
+          <h2 id="discovery-title">对齐官方原价<br>按人民币透明计费</h2>
+          <p>平台定价对齐模型官方、不额外加价，Token 按人民币（CNY）计价<br>实际可用模型、输入输出单价与上下文限制以模型广场实时公示为准</p>
+          <a class="button" href="https://api.antl.net/pricing">查看模型广场实时单价 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
         </div>
-        <div class="model-criteria" aria-label="选择模型时需要确认的信息">
+        <div class="model-criteria" aria-label="计费与选型说明">
           <div>
-            <div class="criteria-head"><span>01 · 模型名称</span><code>IDENTIFIER</code></div>
-            <strong>准确选择调用对象</strong>
-            <p>将完整 Model ID 用于代码与客户端配置</p>
+            <div class="criteria-head"><span>01 · 官方原价对齐</span><code>ZERO MARKUP</code></div>
+            <strong>不加价，按实际用量结算</strong>
+            <p>所有云端模型均与官方公开单价对齐，调用明细可在控制台逐条核对</p>
           </div>
           <div>
-            <div class="criteria-head"><span>02 · 能力与限制</span><code>CAPABILITY</code></div>
-            <strong>匹配你的任务</strong>
-            <p>查看模型支持的输入类型与上下文长度</p>
+            <div class="criteria-head"><span>02 · 人民币计价</span><code>RMB BILLING</code></div>
+            <strong>单位统一为 元 / 百万 Tokens</strong>
+            <p>以人民币（¥ / 1M Tokens）展示输入与输出单价，避免多币种换算误差</p>
           </div>
           <div>
-            <div class="criteria-head"><span>03 · 计费信息</span><code>BILLING</code></div>
-            <strong>调用前了解费用</strong>
-            <p>按页面列出的单位和价格估算用量</p>
+            <div class="criteria-head"><span>03 · 模型能力与限制</span><code>CAPABILITY</code></div>
+            <strong>先看任务需求再选型</strong>
+            <p>按输入模态、上下文长度与代码推理能力选择合适的在线模型</p>
           </div>
+        </div>
+      </div>
+
+      <div class="shell">
+        <div class="pricing-panel" aria-labelledby="pricing-table-title">
+          <div class="pricing-head">
+            <h3 id="pricing-table-title">Token 人民币单价对照说明</h3>
+            <div class="pricing-tags">
+              <span class="meta-tag meta-tag--ok"><span class="status-dot" aria-hidden="true"></span>对齐官方 · 0 加价</span>
+              <span class="meta-tag">单位：¥ / 1M Tokens</span>
+              <span class="meta-tag">结算币种：CNY</span>
+            </div>
+          </div>
+          <div class="pricing-table-wrap">
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th scope="col">模型分类</th>
+                  <th scope="col">适用场景</th>
+                  <th scope="col">输入单价（¥ / 1M）</th>
+                  <th scope="col">输出单价（¥ / 1M）</th>
+                  <th scope="col">定价基准</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>旗舰通用对话模型</strong></td>
+                  <td>复杂问答、方案撰写与多轮推理</td>
+                  <td><span class="price-pending">待同步官方单价</span></td>
+                  <td><span class="price-pending">待同步官方单价</span></td>
+                  <td>对齐官方原价</td>
+                </tr>
+                <tr>
+                  <td><strong>代码与 Agent 专用模型</strong></td>
+                  <td>OpenCode、Codex、仓库重构与工具调用</td>
+                  <td><span class="price-pending">待同步官方单价</span></td>
+                  <td><span class="price-pending">待同步官方单价</span></td>
+                  <td>对齐官方原价</td>
+                </tr>
+                <tr>
+                  <td><strong>轻量高性价比模型</strong></td>
+                  <td>日常摘要、翻译、批处理与快速验证</td>
+                  <td><span class="price-pending">待同步官方单价</span></td>
+                  <td><span class="price-pending">待同步官方单价</span></td>
+                  <td>对齐官方原价</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pricing-note">说明：以上为人民币计价对照表结构，具体模型实时单价请以 <a href="https://api.antl.net/pricing">模型广场</a> 公示为准；拿到最新官方人民币价目表后可直接替换“待同步官方单价”单元格。原本地推理模型已下线停用。</p>
         </div>
       </div>
     </section>
 
-    <section class="shell home-faq">
+    <section class="shell home-faq" aria-labelledby="faq-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">需要帮助？ · FAQ</p>
-          <h2>开始之前，你可能想知道</h2>
+          <h2 id="faq-title">开始之前，你可能想知道</h2>
         </div>
         <a class="text-link" href="about/index.html#usage">使用与数据 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a>
       </div>
       <div class="faq-list">
-        <details><summary>已有的客户端可以接入吗？</summary><p>在支持自定义 OpenAI 兼容接口的客户端中填写 Base URL、API Key 和模型名称，具体功能取决于所选模型与客户端</p><a href="#workbench" class="text-link" data-example="client">查看配置项 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a></details>
-        <details><summary>模型名称应该填什么？</summary><p>登录模型广场复制完整模型名称，填写到接入工作台的 Model ID 中，再复制更新后的调用示例</p></details>
-        <details><summary>去哪里查看用量和调用记录？</summary><p>登录控制台查看额度和调用记录，核对对应时间、模型和消耗</p><a href="https://api.antl.net/dashboard" class="text-link">前往控制台 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a></details>
+        <details open><summary>OpenCode 和 Codex 怎么配置接入？</summary><p>在接入工作台输入模型广场中的完整 Model ID，分别切换到 OpenCode 或 Codex 标签页一键复制配置文件内容，并在环境变量中设置 <code>ANTLAB_API_KEY</code> 即可直接运行。</p><a href="#workbench" class="text-link" data-example="opencode">OpenCode 配置 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a> &nbsp; <a href="#workbench" class="text-link" data-example="codex">Codex 配置 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a></details>
+        <details><summary>已有的通用客户端可以接入吗？</summary><p>在支持自定义 OpenAI 兼容接口的客户端中填写 Base URL（<code>https://api.antl.net/v1</code>）、API Key 和完整模型名称即可，具体功能取决于所选模型与客户端。</p><a href="#workbench" class="text-link" data-example="client">查看配置项 <svg class="tech-arrow tech-arrow--n" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><line class="arrow-trail" x1="3" y1="12" x2="11" y2="12" opacity="0.45"></line><polyline points="3.2,6.8 7,3 10.8,6.8"></polyline><line x1="7" y1="3.4" x2="7" y2="10.2"></line></svg></a></details>
+        <details><summary>定价是否加价？Token 如何按人民币计费？</summary><p>不加价。平台所有在线模型定价均与官方对齐，Token 统一按人民币（元 / 百万 Tokens）计价结算。具体模型单价请以模型广场公示为准，单次扣费可在控制台核对。</p><a href="https://api.antl.net/pricing" class="text-link">查看模型广场 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a></details>
+        <details><summary>之前的本地推理模型还能调用吗？</summary><p>原本地推理模型已下线停用，请不要继续在配置文件中使用旧模型名称。请前往模型广场选择替代的在线云端模型，并在接入工作台重新生成配置。</p></details>
+        <details><summary>近期线路有调整吗？接口地址是否变化？</summary><p>后端服务已整体迁移至阿里云国内稳定链路，用于解决原跨境链路偶发断连问题。接口地址仍保持为 <code>https://api.antl.net/v1</code>，无需修改域名。</p></details>
+        <details><summary>去哪里查看用量、扣费和调用记录？</summary><p>登录控制台查看额度和调用记录，按发生时间、模型名称核对 Token 消耗与扣费。遇到异常请记录请求编号后通过关于页反馈模板提交排查。</p><a href="https://api.antl.net/dashboard" class="text-link">前往控制台 <svg class="tech-arrow tech-arrow--ne" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><polyline class="arrow-trail" points="2.5,5.5 2.5,11.5 8.5,11.5" opacity="0.45"></polyline><polyline points="5.5,2.5 11.5,2.5 11.5,8.5"></polyline><line x1="4.2" y1="9.8" x2="11.2" y2="2.8"></line></svg></a></details>
       </div>
     </section>
   </main>

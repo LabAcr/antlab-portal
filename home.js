@@ -7,9 +7,10 @@
   const themeStorageKey = 'antlab-product-theme';
   const code = document.getElementById('example-code');
   const panel = document.getElementById('example-panel');
+  const pathBadge = document.getElementById('example-path');
   const model = document.getElementById('model-id');
   const tabs = [...document.querySelectorAll('[data-language]')];
-  let language = 'python';
+  let language = 'opencode';
 
   if (window.parent !== window && document.referrer) {
     try {
@@ -120,25 +121,50 @@
     });
   });
 
-  // Quote model IDs for the language being copied, including shell apostrophes.
+  const examplePaths = {
+    opencode: '~/.config/opencode/opencode.json',
+    codex: '~/.codex/config.toml',
+    curl: 'POST /v1/chat/completions',
+    client: 'OpenAI 兼容配置项'
+  };
+
+  // Quote model IDs for the config format being copied, including shell apostrophes.
   function renderExample() {
     if (!code) return;
     const name = model.value.trim() || 'YOUR_MODEL_ID';
     const quoted = JSON.stringify(name);
+    if (pathBadge) pathBadge.textContent = examplePaths[language] || '';
     let source;
-    if (language === 'python') {
-      source = `from openai import OpenAI
+    if (language === 'opencode') {
+      source = JSON.stringify({
+        $schema: 'https://opencode.ai/config.json',
+        model: `antlab/${name}`,
+        provider: {
+          antlab: {
+            npm: '@ai-sdk/openai-compatible',
+            name: 'ANTLab',
+            options: {
+              baseURL: 'https://api.antl.net/v1',
+              apiKey: '{env:ANTLAB_API_KEY}'
+            },
+            models: {
+              [name]: {
+                name
+              }
+            }
+          }
+        }
+      }, null, 2);
+    } else if (language === 'codex') {
+      source = `# 先在系统环境变量中设置 ANTLAB_API_KEY
+model = ${quoted}
+model_provider = "antlab"
 
-client = OpenAI(
-    base_url="https://api.antl.net/v1",
-    api_key="YOUR_API_KEY",
-)
-
-result = client.chat.completions.create(
-    model=${quoted},
-    messages=[{"role": "user", "content": "你好"}],
-)
-print(result.choices[0].message.content)`;
+[model_providers.antlab]
+name = "ANTLab"
+base_url = "https://api.antl.net/v1"
+wire_api = "responses"
+env_key = "ANTLAB_API_KEY"`;
     } else if (language === 'curl') {
       const payload = JSON.stringify({
         model: name,
@@ -161,8 +187,10 @@ API 密钥     YOUR_API_KEY
 
     // Build highlighted text nodes so model names cannot become HTML.
     let tokenPattern;
-    if (language === 'python') {
-      tokenPattern = /("(?:\\.|[^"\\])*"|\b(?:from|import|print|OpenAI)\b|\b(?:base_url|api_key|model|messages)(?==))/g;
+    if (language === 'opencode') {
+      tokenPattern = /("(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*")/g;
+    } else if (language === 'codex') {
+      tokenPattern = /(#[^\n]*|\[[^\]]+\]|"(?:\\.|[^"\\])*"|\b(?:model|model_provider|name|base_url|wire_api|env_key)(?=\s*=))/g;
     } else if (language === 'curl') {
       tokenPattern = /("(?:\\.|[^"\\])*"|'(?:\\'|[^'])*'|\bcurl\b|\s-[Hd]\b|https:\/\/[^\s\\]+)/g;
     } else {
@@ -170,14 +198,19 @@ API 密钥     YOUR_API_KEY
     }
     const tokens = source.split(tokenPattern);
     code.replaceChildren();
-    for (const token of tokens) {
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i];
       if (!token) continue;
       let cls = '';
-      if (language === 'python') {
-        if (token.startsWith('"')) cls = 'syntax-string';
-        else if (/^(from|import|print)$/.test(token)) cls = 'syntax-keyword';
-        else if (token === 'OpenAI') cls = 'syntax-command';
-        else if (/^(base_url|api_key|model|messages)$/.test(token)) cls = 'syntax-key';
+      if (language === 'opencode') {
+        if (token.startsWith('"')) {
+          cls = (tokens[i + 1] && /^\s*:/.test(tokens[i + 1])) ? 'syntax-key' : 'syntax-string';
+        }
+      } else if (language === 'codex') {
+        if (token.startsWith('#')) cls = 'syntax-comment';
+        else if (token.startsWith('[')) cls = 'syntax-section';
+        else if (token.startsWith('"')) cls = 'syntax-string';
+        else if (/^(model|model_provider|name|base_url|wire_api|env_key)$/.test(token)) cls = 'syntax-key';
       } else if (language === 'curl') {
         if (token === 'curl') cls = 'syntax-command';
         else if (/^\s-[Hd]$/.test(token)) cls = 'syntax-flag';
