@@ -7,10 +7,10 @@
   <title>关于 ANTLab · 模型 API 接入</title>
   <link rel="icon" type="image/png" href="../assets/antlab-logo-icon.png">
   <script>try{if(localStorage.getItem('antlab-product-theme')==='light')document.documentElement.classList.remove('dark')}catch{}</script>
-  <link rel="stylesheet" href="../portal.css?v=3.3">
-  <link rel="stylesheet" href="../motion.css?v=3.3">
-  <script defer src="../home.js?v=3.3"></script>
-  <script defer src="../motion.js?v=3.3"></script>
+  <link rel="stylesheet" href="../portal.css?v=4.0">
+  <link rel="stylesheet" href="../motion.css?v=4.0">
+  <script defer src="../home.js?v=4.0"></script>
+  <script defer src="../motion.js?v=4.0"></script>
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -137,17 +137,31 @@
           <div class="section-heading"><h2 id="usage-title">使用与数据</h2></div>
           <div class="faq-list">
             <details open>
-              <summary>模型费用在哪里看？</summary>
-              <p>在<a href="https://api.antl.net/pricing">模型广场</a>查看对应模型的计费单位和价格，实际用量与扣费可在控制台的调用记录中核对</p>
+              <summary>模型如何计费？是否加价？</summary>
+              <p>平台定价对齐官方原价、不额外加价，Token 按人民币（元 / 百万 Tokens）计价。可在<a href="https://api.antl.net/pricing">模型广场</a>查看各模型单价，实际用量与扣费可在控制台调用记录中核对。</p>
+            </details>
+            <details>
+              <summary>线路状态与模型变更说明</summary>
+              <p>后端已整体迁移至阿里云稳定链路，缓解原跨境链路断连问题，接口地址仍保持为 <code>https://api.antl.net/v1</code>；原本地推理模型已下线停用，请改用模型广场中的在线云端模型。</p>
             </details>
             <details>
               <summary>如何核对一次调用？</summary>
-              <p>在<a href="https://api.antl.net/dashboard">控制台</a>按发生时间和模型名称查找记录，核对用量与扣费，遇到异常时保留发生时间和请求编号，便于进一步排查</p>
+              <p>在<a href="https://api.antl.net/dashboard">控制台</a>按发生时间和模型名称查找记录，核对 Token 消耗与扣费。遇到异常时请保留发生时间和请求编号，便于管理员进一步排查。</p>
             </details>
             <details>
-              <summary>请求内容和日志会保存多久？</summary>
-              <p>请求正文和调用日志的保存范围与期限尚待正式公布，目前无法据此确认具体保存时长</p>
+              <summary>反馈问题时需要注意什么？</summary>
+              <p>请使用下方反馈模板填写模型名称、发生时间、请求编号和现象说明，切勿在消息中粘贴 API 密钥或其他敏感凭据。</p>
             </details>
+          </div>
+          <div class="about-notices" aria-label="当前服务状态">
+            <div class="notice-item">
+              <span class="notice-badge">线路升级</span>
+              <p><strong>阿里云稳定链路已启用</strong>，接口地址保持 <code>https://api.antl.net/v1</code> 不变。</p>
+            </div>
+            <div class="notice-item notice-item--warn">
+              <span class="notice-badge">模型调整</span>
+              <p><strong>本地推理模型已下线停用</strong>，请及时更换为云端在线模型 ID。</p>
+            </div>
           </div>
         </section>
 
